@@ -1,5 +1,5 @@
 {
-  "name": "@kontent-ai/mcp-server",
+  "name": "@iflow-mcp/kontent-ai-mcp-server",
   "version": "0.22.1",
   "type": "module",
   "mcpName": "io.github.kontent-ai/mcp-server",
@@ -11,6 +11,7 @@
     "build": "rimraf build && tsc --project scripts/tsconfig.json && tsc",
     "start:stdio": "node build/bin.js stdio",
     "start:shttp": "node build/bin.js shttp",
+    "start": "node build/bin.js stdio",
     "dev:stdio": "tsx watch src/bin.ts stdio",
     "dev:shttp": "tsx watch src/bin.ts shttp",
     "format": "cross-env biome ci",
@@ -20,7 +21,8 @@
     "version": "npm run sync-version sync && npm run format:fix -- server.json && git add server.json"
   },
   "bin": {
-    "@kontent-ai/mcp-server": "./build/bin.js"
+    "@iflow-mcp/kontent-ai-mcp-server": "./build/bin.js",
+    "kontent-ai-mcp-server": "./build/bin.js"
   },
   "files": [
     "build"

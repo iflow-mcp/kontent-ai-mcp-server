@@ -1,5 +1,9 @@
 import { createManagementClient } from "@kontent-ai/management-sdk";
-import packageJson from "../../package.json" with { type: "json" };
+import { readFileSync } from "fs";
+import { dirname, join } from "path";
+import { fileURLToPath } from "url";
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const packageJson = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8"));
 import { throwError } from "../utils/throwError.js";
 
 const sourceTrackingHeaderName = "X-KC-SOURCE";
